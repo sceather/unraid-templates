@@ -12,8 +12,7 @@ The shared rules are in `../CLAUDE.md`. NetFlex-specific facts there don't apply
 ├── 📄 <app>.xml                    <-- one template per app, at the repo root
 ├── 📁 images/                      <-- icons referenced by templates via raw GitHub URLs
 ├── 📁 configs/
-│   ├── 📄 unraid-template.xml      <-- blank starting point for a new template
-│   └── 📄 graylog.yaml             <-- example config
+│   └── 📄 unraid-template.xml      <-- blank starting point for a new template
 └── 📄 README.md                    <-- points to the GitHub wiki (docs live there)
 ```
 
@@ -29,6 +28,8 @@ The shared rules are in `../CLAUDE.md`. NetFlex-specific facts there don't apply
 - Templates use `<Container version="2">`. Each `<Config>` has `Name`, `Target`, `Default`, `Mode`,
   `Description`, `Type`, `Display`, `Required` and `Mask`, and its value. Copy
   `configs/unraid-template.xml` to start a new one.
+- A new template's `<TemplateURL>` must be its own raw URL
+  (`https://raw.githubusercontent.com/sceather/unraid-templates/refs/heads/main/<app>.xml`).
 - Escape XML in `<Overview>` (`&amp;`, `&lt;`). Line breaks in it are written `&#13;`.
 - Check XML before committing, e.g. `[xml](Get-Content file.xml -Raw)` in pwsh.
 - Longer docs (setup guides) go in the GitHub wiki, not here.
