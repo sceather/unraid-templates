@@ -10,24 +10,19 @@
   <Support>https://github.com/selfhst/icons/issues</Support>
   <Project>https://github.com/selfhst/icons</Project>
   <ReadMe/>
-  <Overview>selfh.st/icons is a collection of logos and icons for for self-hosted (and non-self-hosted) software.&#13;
+  <Overview>selfh.st/icons is a collection of logos and icons for self-hosted (and non-self-hosted) software.&#13;
 &#13;
-This is a container to reference and colorize selfh.st/icons via HEX color codes.&#13;
+This container serves selfh.st/icons over HTTP and can recolor SVG icons with HEX color codes. Set ICON_SOURCE to 'local' and sync the icon set to your server to serve icons with no internet access.&#13;
 &#13;
-See here for how to use the custom colored icons. https://github.com/selfhst/icons/wiki#building-links&#13;
+Example URLs&#13;
+http://[IP]:4050/bookstack.png          standard icon&#13;
+http://[IP]:4050/bookstack              no extension: WebP&#13;
+http://[IP]:4050/bookstack/primary      PRIMARY_COLOR (SVG)&#13;
+http://[IP]:4050/bookstack/8803fc       any HEX color (SVG)&#13;
+http://[IP]:4050/custom/bookstack.png   your own icons&#13;
 &#13;
-Example Usage&#13;
-https://example.com/bookstack &#13;
-https://example.com/bookstack/primary&#13;
-https://example.com/bookstack/8803fc&#13;
-https://example.com/custom/bookstack.png&#13;
-&#13;
-The image is configured to reference remote icon files by default. Users who prefer to host the assets locally should consider one of the following options (not covered in this documentation):&#13;
-- rsync&#13;
-- Cloning the repository to a local folder&#13;
-- External tools like git-sync&#13;
-    &#13;
-    A self-hosting guide can be seen here: https://github.com/sceather/unraid-templates/wiki/selfh.st-icons  
+Self-hosting guide, including a sync script and using it for Unraid Docker icons:&#13;
+https://github.com/sceather/unraid-templates/wiki/selfh.st-icons&#13;
   </Overview>
   <Category>Tools:</Category>
   <WebUI>http://[IP]:[PORT:4050]</WebUI>
@@ -38,15 +33,19 @@ The image is configured to reference remote icon files by default. Users who pre
   <CPUset/>
   <Requires/>
   <Config Name="Port 4050" Target="4050" Default="4050" Mode="tcp" Description="" Type="Port" Display="always" Required="false" Mask="false">4050</Config>
-  <Config Name="ICON_SOURCE" Target="ICON_SOURCE" Default="" Mode="" Description="# Set to 'remote' to use remote assets from this repo&#13;&#10;&#13;&#10;# Set to 'local' to use local icon files (requires volume mount)" Type="Variable" Display="always" Required="false" Mask="false">remote</Config>
-  <Config Name="STANDARD_ICON_FORMAT" Target="STANDARD_ICON_FORMAT" Default="" Mode="" Description="# Specify an icon format to use when a custom color is not specified&#13;&#10;# By default, this is set to 'webp' as not all icons have SVG versions" Type="Variable" Display="always" Required="false" Mask="false">webp</Config>
-  <Config Name="PRIMARY_COLOR" Target="PRIMARY_COLOR" Default="" Mode="" Description="# Specify a primary custom icon color to easily apply or update icons in bulk&#13;&#10;# Note: See the 'Building Links' section below for how to reference the primary color in URLs" Type="Variable" Display="always" Required="false" Mask="false">0f60d9</Config>
-  <Config Name="REMOTE_URL" Target="REMOTE_URL" Default="" Mode="" Description="# Specify a remote URL to serve icons from somewhere other than this repository&#13;&#10;# Note: The URL must serve paths for /svg and the STANDARD_ICON_FORMAT below from its root" Type="Variable" Display="always" Required="false" Mask="false">https://cdn.jsdelivr.net/gh/selfhst/icons@main</Config>
-  <Config Name="Icons SVG" Target="/app/icons/svg" Default="" Mode="ro" Description="# Always required if ICON_SOURCE is 'local'" Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/selfhst-icons/svg</Config>
-  <Config Name="Icons WebP" Target="/app/icons/webp" Default="" Mode="ro" Description="# Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'webp'" Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/selfhst-icons/webp</Config>
-  <Config Name="Icons AVIF" Target="/app/icons/avif" Default="" Mode="ro" Description="# Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'avif'" Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/selfhst-icons/avif</Config>
-  <Config Name="Icons PNG" Target="/app/icons/png" Default="" Mode="ro" Description="# Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'png'" Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/selfhst-icons/png</Config>
-  <Config Name="Icons ICO" Target="/app/icons/ico" Default="" Mode="ro" Description="# Only required if ICON_SOURCE is 'local' and STANDARD_ICON_FORMAT is 'ico'" Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/selfhst-icons/ico</Config>
-  <Config Name="Icons Custom" Target="/app/icons/custom" Default="" Mode="ro" Description="# Optional mount for custom local icons" Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/selfhst-icons/custom</Config>
+  <Config Name="ICON_SOURCE" Target="ICON_SOURCE" Default="" Mode="" Description="remote: fetch from REMOTE_URL (default). local: serve only the mounted folders, no internet. hybrid: local first, remote as fallback." Type="Variable" Display="always" Required="false" Mask="false">remote</Config>
+  <Config Name="PRIMARY_COLOR" Target="PRIMARY_COLOR" Default="" Mode="" Description="6-digit HEX color used by /&lt;icon&gt;/primary URLs (no #)." Type="Variable" Display="always" Required="false" Mask="false">0f60d9</Config>
+  <Config Name="REMOTE_URL" Target="REMOTE_URL" Default="" Mode="" Description="Only used when ICON_SOURCE is remote or hybrid." Type="Variable" Display="advanced" Required="false" Mask="false">https://cdn.jsdelivr.net/gh/selfhst/icons@main</Config>
+  <Config Name="Icons SVG" Target="/app/icons/svg" Default="" Mode="ro" Description="Required for local/hybrid: colored icons are made from SVG." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/selfhst-icons/svg</Config>
+  <Config Name="Icons WebP" Target="/app/icons/webp" Default="" Mode="ro" Description="Required for local/hybrid: extensionless URLs return WebP, and WebP is the fallback for any missing format." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/selfhst-icons/webp</Config>
+  <Config Name="Icons AVIF" Target="/app/icons/avif" Default="" Mode="ro" Description="Optional: only if you sync the avif folder." Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/selfhst-icons/avif</Config>
+  <Config Name="Icons PNG" Target="/app/icons/png" Default="" Mode="ro" Description="Optional, recommended: .png URLs (e.g. Unraid Docker icon labels). Falls back to WebP if missing." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/selfhst-icons/png</Config>
+  <Config Name="Icons ICO" Target="/app/icons/ico" Default="" Mode="ro" Description="Optional: .ico URLs." Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/selfhst-icons/ico</Config>
+  <Config Name="Icons Custom" Target="/app/icons/custom" Default="" Mode="ro" Description="Optional: your own icons, served at /custom/&lt;file&gt;. Keep this OUTSIDE the synced folder." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/selfhst-icons-custom</Config>
+  <Config Name="LOG_LEVEL" Target="LOG_LEVEL" Default="info" Mode="" Description="error, info or debug." Type="Variable" Display="advanced" Required="false" Mask="false">info</Config>
+  <Config Name="CACHE_TTL" Target="CACHE_TTL" Default="3600" Mode="" Description="Seconds an icon stays in the in-memory cache." Type="Variable" Display="advanced" Required="false" Mask="false">3600</Config>
+  <Config Name="CACHE_SIZE" Target="CACHE_SIZE" Default="500" Mode="" Description="Maximum icons kept in the in-memory cache." Type="Variable" Display="advanced" Required="false" Mask="false">500</Config>
+  <Config Name="REMOTE_TIMEOUT" Target="REMOTE_TIMEOUT" Default="10" Mode="" Description="Seconds to wait for REMOTE_URL (remote/hybrid only)." Type="Variable" Display="advanced" Required="false" Mask="false">10</Config>
+  <Config Name="CORS_ALLOWED_ORIGINS" Target="CORS_ALLOWED_ORIGINS" Default="*" Mode="" Description="Comma-separated origins allowed to fetch icons, or * for any." Type="Variable" Display="advanced" Required="false" Mask="false">*</Config>
   <TailscaleStateDir/>
 </Container>
