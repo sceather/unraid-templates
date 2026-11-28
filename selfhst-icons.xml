@@ -3,7 +3,7 @@
   <Name>selfhst-icons</Name>
   <Repository>ghcr.io/selfhst/icons:latest</Repository>
   <Registry>https://github.com/selfhst/icons/pkgs/container/icons</Registry>
-  <Network>proxynet</Network>
+  <Network>bridge</Network>
   <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
