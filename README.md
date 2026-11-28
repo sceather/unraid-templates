@@ -2,7 +2,13 @@
 
 **A collection of Docker container templates for unRAID.** 
 
-📋 Check out the [Documentation Wiki](https://github.com/sceather/unraid-templates/wiki) for more information and available templates.
+## Templates
+
+| Template | What it is | Guide |
+| --- | --- | --- |
+| [selfhst-icons](selfhst-icons.xml) | Serves the [selfh.st/icons](https://github.com/selfhst/icons) logo set and recolors icons by hex code. | [Self-hosting guide](https://github.com/sceather/unraid-templates/wiki/selfh.st-icons) |
+
+Install them from Community Applications in Unraid. See the [Documentation Wiki](https://github.com/sceather/unraid-templates/wiki) for setup guides.
 
 ## AI use disclosure
 
