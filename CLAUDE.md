@@ -31,5 +31,11 @@ The shared rules are in `../CLAUDE.md`. NetFlex-specific facts there don't apply
 - A new template's `<TemplateURL>` must be its own raw URL
   (`https://raw.githubusercontent.com/sceather/unraid-templates/refs/heads/main/<app>.xml`).
 - Escape XML in `<Overview>` (`&amp;`, `&lt;`). Line breaks in it are written `&#13;`.
-- Check XML before committing, e.g. `[xml](Get-Content file.xml -Raw)` in pwsh.
+- Check XML before committing, e.g. `[xml](Get-Content file.xml -Raw)` in pwsh (or `xmllint --noout file.xml`).
+- `<Icon>`: a public URL anyone can reach (a raw GitHub URL into `images/`, or the selfh.st CDN as
+  `selfhst-icons.xml` does). Never `http://192.168.1.223:4050/...`: that's NetFlex's private icon server.
+- Adding or removing a template: update the table in `README.md` (template, what it is, wiki guide link).
+- Commit message format: `<app>: what changed`.
+- Not here: NetFlex's own containers. Those are compose stacks in `../unraid-stacks`; NetFlex runs
+  `selfhst-icons` as a stack, not from this template.
 - Longer docs (setup guides) go in the GitHub wiki, not here.
